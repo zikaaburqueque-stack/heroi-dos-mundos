@@ -14,7 +14,7 @@ Derrote monstros, junte materiais, crie equipamentos com o Mestre Zico, vença o
 
 ## Novidades
 - Mapa bem maior (64x64) com rios, lagos e estradas
-- Árvores novas desenhadas (carvalho, pinheiro, frutífera, florida) balançando com o vento
+- Árvores novas desenhadas (carvalho, pinheiro, frutífera, florida)
 - Flores, arbustos, pedras e cogumelos pelo chão
 - 4 monstros novos: lobinho, corvo, planta atiradora e árvore sombria
 - Minimapa, música, efeitos sonoros (M liga/desliga) e confete
