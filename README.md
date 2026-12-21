@@ -11,3 +11,10 @@ RPG de aventura em vista isométrica (Mundo 1). Joga no navegador, no computador
 
 ## Objetivo
 Derrote monstros, junte materiais, crie equipamentos com o Mestre Zico, vença o Chefe, pegue a chave e abra o portão ao norte.
+
+## Novidades
+- Mapa bem maior (64x64) com rios, lagos e estradas
+- Árvores novas desenhadas (carvalho, pinheiro, frutífera, florida) balançando com o vento
+- Flores, arbustos, pedras e cogumelos pelo chão
+- 4 monstros novos: lobinho, corvo, planta atiradora e árvore sombria
+- Minimapa, música, efeitos sonoros (M liga/desliga) e confete
