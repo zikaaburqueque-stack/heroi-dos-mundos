@@ -21,9 +21,9 @@ const SS=3,G=MOB?1:1.25,MG=12,GW=N+2*MG,GSX=-GW*16,GSY=-MG*16;
 const VG=g.createRadialGradient(320,180,170,320,180,420);VG.addColorStop(0,'rgba(0,0,0,0)');VG.addColorStop(1,'rgba(0,0,20,.22)');
 const HZ=g.createLinearGradient(0,0,0,H);HZ.addColorStop(0,'rgba(205,228,240,.32)');HZ.addColorStop(.38,'rgba(205,228,240,0)');
 const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v),h=(m,n)=>hs(m,n)/100;return(h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b};
-const outK=(x,y)=>{if(vn(x*.11+40,y*.11+17)>.74)return 2;return(vn(x*.09+3,y*.09+71)>.71||Math.abs(vn(x*.05+9,y*.05)-.5)<.028)?1:0};
+const outK=(x,y)=>{if(vn(x*.11+40,y*.11+17)>.74)return 2;return Math.abs(vn(x*.05+9,y*.05)-.5)<.022?1:0};
 const kindAt=(x,y)=>{if(x<0||y<0||x>=N||y>=N)return outK(x,y);const t=M[y]?.[x];return t===undefined?0:t==2?2:(t==1||t==4)?1:0};
-const outT=(x,y)=>(outK(x,y)||outK(x+1,y)==2||outK(x-1,y)==2||outK(x,y+1)==2||outK(x,y-1)==2)?0:(hs(x+500,y+500)<(vn(x*.15+5,y*.15+9)>.62?48:7)?3:0);
+const outT=(x,y)=>(outK(x,y)||outK(x+1,y)==2||outK(x-1,y)==2||outK(x,y+1)==2||outK(x,y-1)==2)?0:(hs(x+500,y+500)<(vn(x*.15+5,y*.15+9)>.62?48:vn(x*.09+3,y*.09+71)>.68?30:9)?3:0);
 // campo suave de água (margens curvas)
 const wf=(x,y)=>{x-=.5;y-=.5;const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const q=(a,b)=>{if(kindAt(a,b)==2)return 1;const t=(a>=0&&b>=0&&a<N&&b<N)?M[b][a]:outT(a,b);return t==3?-.7:0};return(q(i,j)*(1-u)+q(i+1,j)*u)*(1-v)+(q(i,j+1)*(1-u)+q(i+1,j+1)*u)*v};
 function ensureGround(){if(GC||ensureGround.b||!M||!TL.i.complete||!TL.i.naturalWidth)return;ensureGround.b=1;setTimeout(buildGround,40)}
