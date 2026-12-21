@@ -18,3 +18,8 @@ Derrote monstros, junte materiais, crie equipamentos com o Mestre Zico, vença o
 - Flores, arbustos, pedras e cogumelos pelo chão
 - 4 monstros novos: lobinho, corvo, planta atiradora e árvore sombria
 - Minimapa, música, efeitos sonoros (M liga/desliga) e confete
+
+## Mais novidades
+- Rei Demônio ganha 2ª fase (fúria) com metade da vida: mais rápido e atira 3 bolas de fogo roxas
+- Efeitos de magia: explosão da bola, brilho de cura, estrelinhas e portal roxo no portão
+- 5 inimigos novos: cogumelo, abelha, vespa, sapo e golem de pedra, com animação de derrota
