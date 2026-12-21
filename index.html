@@ -10,11 +10,11 @@
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const W=640,H=360,N=40,SX=3.5,SY=N-4.5,NX=SX+1,NY=SY-1;
 let CS=1;
-function fit(){const s=Math.min(innerWidth/W,innerHeight/H);cv.width=Math.round(W*Math.min(4,Math.max(1,s*(devicePixelRatio||1))));cv.height=Math.round(cv.width*H/W);CS=cv.width/W;cv.style.width=W*s+'px';cv.style.height=H*s+'px';cv.style.left=(innerWidth-W*s)/2+'px';cv.style.top=(innerHeight-H*s)/2+'px';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'}
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);cv.width=Math.round(W*Math.min(2,Math.max(1,s*Math.min(2,devicePixelRatio||1))));cv.height=Math.round(cv.width*H/W);CS=cv.width/W;cv.style.width=W*s+'px';cv.style.height=H*s+'px';cv.style.left=(innerWidth-W*s)/2+'px';cv.style.top=(innerHeight-H*s)/2+'px';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium'}
 addEventListener('resize',fit);fit();
 const hs=(x,y)=>((x*73856093^y*19349663)>>>0)%100;
 let S={st:'play',sc:0},p,E,I,PR,EP,M,tm=0,cx=0,cy=0,msg={t:0,s:''},li=0;
-let camx=0,camy=0,GC=null,WP=null,GP=null,AT=null;
+let camx=0,camy=0,GC=null,WP=null,GP=null,AT=null,OTM=null;
 const SS=3,G=1.25,MG=16,GW=N+2*MG,GSX=-GW*16,GSY=-MG*16;
 const VG=g.createRadialGradient(320,180,170,320,180,420);VG.addColorStop(0,'rgba(0,0,0,0)');VG.addColorStop(1,'rgba(0,0,20,.22)');
 const HZ=g.createLinearGradient(0,0,0,H);HZ.addColorStop(0,'rgba(205,228,240,.32)');HZ.addColorStop(.38,'rgba(205,228,240,0)');
@@ -260,7 +260,9 @@ function draw(){
   WP[f].setTransform(IM);g.fillStyle=WP[f];g.fillRect(0,0,W,H);g.restore();
   g.drawImage(GC,GSX-cx+320,GSY-cy+175,GC.width/G,GC.height/G)}
  else{g.font='12px monospace';g.textAlign='center';g.textBaseline='top';tx('Carregando o mundo...',320,170)}
- for(let y=-MG;y<N+MG;y++)for(let x=-MG;x<N+MG;x++){const t=(x>=0&&y>=0&&x<N&&y<N)?M[y][x]:outT(x,y);
+ if(!OTM){OTM=new Int8Array(GW*GW);for(let y=-MG;y<N+MG;y++)for(let x=-MG;x<N+MG;x++)OTM[(y+MG)*GW+x+MG]=(x>=0&&y>=0&&x<N&&y<N)?0:outT(x,y)}
+ const vx=Math.round(p.x),vy=Math.round(p.y),x0=Math.max(-MG,vx-17),x1=Math.min(N+MG,vx+18),y0=Math.max(-MG,vy-17),y1=Math.min(N+MG,vy+18);
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const t=(x>=0&&y>=0&&x<N&&y<N)?M[y][x]:OTM[(y+MG)*GW+x+MG];
   if(t<3||t==5)continue;const c=P(x+.5,y+.5);if(c[0]<-30||c[0]>W+30||c[1]<-10||c[1]>H+45)continue;
   L.push({d:x+y+1,f:()=>block(t,c[0],c[1],x+y*.7)})}
  L.push({d:NX+NY,f:()=>{const q=P(NX,NY);sh(NX,NY,0,6);man({bt:'#432',hr:'#ccc'},q[0],q[1],'#e80','#fc9',1,0);
