@@ -5,9 +5,9 @@ RPG de aventura em vista isométrica (Mundo 1). Joga no navegador, no computador
 **Jogar:** https://zikaaburqueque-stack.github.io/heroi-dos-mundos/
 
 ## Controles
-- **Computador:** setas ou WASD andar · **Espaço golpe** · **J pular** · K tiro · Q trocar bola · Shift furtivo · E falar
-- **Celular:** joystick à esquerda e botões à direita (aparecem só no celular)
-- **Ataque automático:** o herói mira no monstro mais perto e atira sozinho (pausa no modo furtivo)
+- **Computador:** setas ou WASD andar · **Espaço golpe** · **J pular** · K tiro · clique para mirar · Q trocar bola · Shift furtivo · E falar
+- **Celular:** joystick à esquerda e botões à direita (só no celular); o jogo fica sempre deitado
+- **Mira automática:** o monstro mais perto fica marcado; o tiro (K ou botão Tiro) vai nele. Clique ou toque no mapa para mirar onde quiser.
 
 ## Objetivo
 Derrote monstros, junte materiais, crie equipamentos com o Mestre Zico, vença o Chefe, pegue a chave e abra o portão ao norte.
