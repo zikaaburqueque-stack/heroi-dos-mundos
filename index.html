@@ -9,9 +9,10 @@
 // ===== Herói dos Mundos - protótipo (Mundo 1) =====
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const W=640,H=360,N=40,SX=3.5,SY=N-4.5,NX=SX+1,NY=SY-1;
-let CS=1,ROT=false,LK=0;const MOB=/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+let CS=1,ROT=false,LK=0,LITE=false,FA=16,FT=0,WM=null;let QS=2;const MOB=/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+if(MOB)QS=1.5;
 // no celular em pé, o jogo é girado e fica sempre deitado (paisagem)
-function fit(){ROT=MOB&&innerHeight>innerWidth;const AW=ROT?innerHeight:innerWidth,AH=ROT?innerWidth:innerHeight,s=Math.min(AW/W,AH/H);cv.width=Math.round(W*Math.min(2,Math.max(1,s*Math.min(2,devicePixelRatio||1))));cv.height=Math.round(cv.width*H/W);CS=cv.width/W;cv.style.width=W*s+'px';cv.style.height=H*s+'px';cv.style.left=(innerWidth-W*s)/2+'px';cv.style.top=(innerHeight-H*s)/2+'px';cv.style.transform=ROT?'rotate(90deg)':'';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium'}
+function fit(){ROT=MOB&&innerHeight>innerWidth;const AW=ROT?innerHeight:innerWidth,AH=ROT?innerWidth:innerHeight,s=Math.min(AW/W,AH/H);cv.width=Math.round(W*Math.min(QS,Math.max(1,s*Math.min(2,devicePixelRatio||1))));cv.height=Math.round(cv.width*H/W);CS=cv.width/W;cv.style.width=W*s+'px';cv.style.height=H*s+'px';cv.style.left=(innerWidth-W*s)/2+'px';cv.style.top=(innerHeight-H*s)/2+'px';cv.style.transform=ROT?'rotate(90deg)':'';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium'}
 addEventListener('resize',fit);fit();
 const hs=(x,y)=>((x*73856093^y*19349663)>>>0)%100;
 let S={st:'play',sc:0},p,E,I,PR,EP,M,tm=0,cx=0,cy=0,msg={t:0,s:''},li=0;
@@ -265,14 +266,16 @@ function draw(){
  g.setTransform(cv.width/W,0,0,cv.height/H,0,0);CS=cv.width/W;
  cx=Math.round(camx*CS)/CS;cy=Math.round(camy*CS)/CS;
  const L=[];const IM=new DOMMatrix([.5,.25,-.5,.25,320-cx,175-cy]);
- if(GP){GP.setTransform(IM);g.fillStyle=GP;g.fillRect(0,0,W,H)}else{g.fillStyle='#4f9a35';g.fillRect(0,0,W,H)}
+ if(!OTM){OTM=new Int8Array(GW*GW);WM=new Uint8Array(GW*GW);for(let y=-MG;y<N+MG;y++)for(let x=-MG;x<N+MG;x++){const k=(y+MG)*GW+x+MG;OTM[k]=(x>=0&&y>=0&&x<N&&y<N)?0:outT(x,y);WM[k]=kindAt(x,y)==2?1:0}}
+ const vx=Math.round(p.x),vy=Math.round(p.y),x0=Math.max(-MG,vx-17),x1=Math.min(N+MG,vx+18),y0=Math.max(-MG,vy-17),y1=Math.min(N+MG,vy+18);
+ if(!GC||vx<-MG+16||vy<-MG+16||vx>N+MG-17||vy>N+MG-17){if(GP){GP.setTransform(IM);g.fillStyle=GP}else g.fillStyle='#4f9a35';g.fillRect(0,0,W,H)}
  if(GC){const f=(tm*3|0)%4,a0=P(-MG,-MG),a1=P(N+MG,-MG),a2=P(N+MG,N+MG),a3=P(-MG,N+MG);
-  g.save();g.beginPath();g.moveTo(a0[0],a0[1]);g.lineTo(a1[0],a1[1]);g.lineTo(a2[0],a2[1]);g.lineTo(a3[0],a3[1]);g.closePath();g.clip();
-  WP[f].setTransform(IM);g.fillStyle=WP[f];g.fillRect(0,0,W,H);g.restore();
+  let wx0=1e9,wy0=1e9,wx1=-1e9,wy1=-1e9;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)if(WM[(y+MG)*GW+x+MG]){const c=P(x+.5,y+.5);if(c[0]<wx0)wx0=c[0];if(c[0]>wx1)wx1=c[0];if(c[1]<wy0)wy0=c[1];if(c[1]>wy1)wy1=c[1]}
+  if(wx1>wx0-1){const l=Math.max(0,wx0-30),t=Math.max(0,wy0-20),r=Math.min(W,wx1+30),b=Math.min(H,wy1+20);
+   if(r>l&&b>t){WP[f].setTransform(IM);g.fillStyle=WP[f];g.fillRect(l,t,r-l,b-t)}}
   g.drawImage(GC,GSX-cx+320,GSY-cy+175,GC.width/G,GC.height/G)}
  else{g.font='12px monospace';g.textAlign='center';g.textBaseline='top';tx('Carregando o mundo...',320,170)}
- if(!OTM){OTM=new Int8Array(GW*GW);for(let y=-MG;y<N+MG;y++)for(let x=-MG;x<N+MG;x++)OTM[(y+MG)*GW+x+MG]=(x>=0&&y>=0&&x<N&&y<N)?0:outT(x,y)}
- const vx=Math.round(p.x),vy=Math.round(p.y),x0=Math.max(-MG,vx-17),x1=Math.min(N+MG,vx+18),y0=Math.max(-MG,vy-17),y1=Math.min(N+MG,vy+18);
  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const t=(x>=0&&y>=0&&x<N&&y<N)?M[y][x]:OTM[(y+MG)*GW+x+MG];
   if(t<3||t==5)continue;const c=P(x+.5,y+.5);if(c[0]<-30||c[0]>W+30||c[1]<-10||c[1]>H+45)continue;
   L.push({d:x+y+1,f:()=>block(t,c[0],c[1],x+y*.7)})}
@@ -286,12 +289,12 @@ function draw(){
  L.push({d:p.x+p.y,f:drawP});
  L.sort((a,b)=>a.d-b.d);L.forEach(o=>o.f());
  for(const o of DP){const q=P(o.x,o.y,24+(1-o.l/.7)*16);g.font='bold 10px monospace';g.textAlign='center';g.textBaseline='top';tx('-'+o.s,q[0],q[1],'#ffd23f')}
- for(let i=0;i<7;i++){const wx0=((hs(i,11)*.9+tm*.12+i*9)%(N+2*MG))-MG,wy0=((hs(i,23)*.9+tm*.05)%(N+2*MG))-MG,q=P(wx0,wy0);
+ if(!LITE)for(let i=0;i<7;i++){const wx0=((hs(i,11)*.9+tm*.12+i*9)%(N+2*MG))-MG,wy0=((hs(i,23)*.9+tm*.05)%(N+2*MG))-MG,q=P(wx0,wy0);
   g.fillStyle='rgba(10,30,20,.10)';ell(q[0],q[1],70+hs(i,5)*.6,32+hs(i,6)*.3);ell(q[0]+40,q[1]+8,50,22)}
- g.fillStyle=HZ;g.fillRect(0,0,W,H);
+ if(!LITE){g.fillStyle=HZ;g.fillRect(0,0,W,H)}
  g.fillStyle=`rgba(10,10,60,${dark()})`;g.fillRect(0,0,W,H);
- if(dark()>.15)for(let i=0;i<28;i++){const a=.5+.5*Math.sin(tm*2+i*1.7),fx=(hs(i,3)*6.4+Math.sin(tm*.5+i)*18+tm*3*(i%3-1)+W*4)%W,fy=(hs(i,7)*3.6+Math.cos(tm*.4+i*2)*14+H*4)%H;g.fillStyle=`rgba(255,240,130,${a*Math.min(1,dark()*2.5)})`;g.beginPath();g.arc(fx,fy,1.6,0,7);g.fill()}
- g.fillStyle=VG;g.fillRect(0,0,W,H);
+ if(!LITE&&dark()>.15)for(let i=0;i<28;i++){const a=.5+.5*Math.sin(tm*2+i*1.7),fx=(hs(i,3)*6.4+Math.sin(tm*.5+i)*18+tm*3*(i%3-1)+W*4)%W,fy=(hs(i,7)*3.6+Math.cos(tm*.4+i*2)*14+H*4)%H;g.fillStyle=`rgba(255,240,130,${a*Math.min(1,dark()*2.5)})`;g.beginPath();g.arc(fx,fy,1.6,0,7);g.fill()}
+ if(!LITE){g.fillStyle=VG;g.fillRect(0,0,W,H)}
  // ===== HUD =====
  g.textBaseline='middle';g.textAlign='left';
  if(S.st=='play'){
@@ -377,7 +380,8 @@ function heart(x,y,on){g.save();g.translate(x,y);g.beginPath();g.moveTo(0,4);g.b
  if(on){g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.arc(-2.5,-2.5,1.2,0,7);g.fill()}g.restore()}
 // ----- laço principal -----
 let last=0;
-function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
+function loop(t){const ms=t-last,dt=Math.min(.05,ms/1000||0);last=t;
+ if(S.st=='play'&&ms>0){FA=FA*.94+Math.min(100,ms)*.06;FT+=dt;if(FT>2){FT=0;if(FA>23){if(QS>1){QS=Math.max(1,QS-.25);fit()}else LITE=true}}}
  if(S.st=='play')upd(dt);else tm+=dt;camx+=((p.x-p.y)*16-camx)*Math.min(1,dt*7);camy+=((p.x+p.y)*8-camy)*Math.min(1,dt*7);draw();
  ['jump','hit','ball','talk'].forEach(n=>prev[n]=dn(n));requestAnimationFrame(loop)}
 init();S.st='title';requestAnimationFrame(loop);
