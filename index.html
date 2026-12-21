@@ -9,8 +9,9 @@
 // ===== Herói dos Mundos - protótipo (Mundo 1) =====
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const W=640,H=360,N=40,SX=3.5,SY=N-4.5,NX=SX+1,NY=SY-1;
-let CS=1;
-function fit(){const s=Math.min(innerWidth/W,innerHeight/H);cv.width=Math.round(W*Math.min(2,Math.max(1,s*Math.min(2,devicePixelRatio||1))));cv.height=Math.round(cv.width*H/W);CS=cv.width/W;cv.style.width=W*s+'px';cv.style.height=H*s+'px';cv.style.left=(innerWidth-W*s)/2+'px';cv.style.top=(innerHeight-H*s)/2+'px';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium'}
+let CS=1,ROT=false,LK=0;const MOB=/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+// no celular em pé, o jogo é girado e fica sempre deitado (paisagem)
+function fit(){ROT=MOB&&innerHeight>innerWidth;const AW=ROT?innerHeight:innerWidth,AH=ROT?innerWidth:innerHeight,s=Math.min(AW/W,AH/H);cv.width=Math.round(W*Math.min(2,Math.max(1,s*Math.min(2,devicePixelRatio||1))));cv.height=Math.round(cv.width*H/W);CS=cv.width/W;cv.style.width=W*s+'px';cv.style.height=H*s+'px';cv.style.left=(innerWidth-W*s)/2+'px';cv.style.top=(innerHeight-H*s)/2+'px';cv.style.transform=ROT?'rotate(90deg)':'';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium'}
 addEventListener('resize',fit);fit();
 const hs=(x,y)=>((x*73856093^y*19349663)>>>0)%100;
 let S={st:'play',sc:0},p,E,I,PR,EP,M,tm=0,cx=0,cy=0,msg={t:0,s:''},li=0;
@@ -77,8 +78,9 @@ const dn=n=>K[n]||T[n],pr=n=>dn(n)&&!prev[n];
 const BT=[['shoot','Tiro',520,255],['ball','Bola',565,255],['talk','Falar',610,255],['hit','Golpe',520,305],['jump','Pular',565,305],['sneak','Furtivo',610,305]];
 function touch(e){e.preventDefault();
  if(S.st!='play'){if(e.type=='touchstart')init();return}
- for(const k in T)T[k]=0;jx=jy=0;const r=cv.getBoundingClientRect();
- for(const t of e.touches){const x=(t.clientX-r.left)/r.width*W,y=(t.clientY-r.top)/r.height*H;
+ if(e.type=='touchend'&&!LK){LK=1;try{const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(_){}}
+ for(const k in T)T[k]=0;jx=jy=0;const r=cv.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2,cw=parseFloat(cv.style.width),ch=parseFloat(cv.style.height);
+ for(const t of e.touches){let dx=t.clientX-ox,dy=t.clientY-oy;if(ROT){const u=dy;dy=-dx;dx=u}const x=(dx/cw+.5)*W,y=(dy/ch+.5)*H;
   if(x<300){jx=x-90;jy=y-285;const m=Math.hypot(jx,jy);if(m>45){jx*=45/m;jy*=45/m}jx/=45;jy/=45}
   else for(const b of BT)if(Math.hypot(x-b[2],y-b[3])<24)T[b[0]]=1}}
 ['touchstart','touchmove','touchend','touchcancel'].forEach(n=>cv.addEventListener(n,touch,{passive:false}));
